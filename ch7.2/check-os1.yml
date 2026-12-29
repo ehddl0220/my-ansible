@@ -1,0 +1,10 @@
+---
+
+- hosts: all
+  
+  tasks:
+    - name: Print supported os
+      ansible.builtin.debug:
+        msg: "This {{ ansible_facts['distribution'] }}"
+      when: ansible_facts['distribution'] == "CentOS" or
+            ansible_facts['distribution'] == "Ubuntu"
